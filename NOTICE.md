@@ -11,9 +11,9 @@ The MIT licence in `LICENSE` covers this project's own code and text. The materi
 | Mukta and Martel fonts | loaded from Google Fonts | Ek Type | SIL Open Font License 1.1 |
 
 ## National emblem
-`icons/emblem.webp` and the app icons show the **Emblem of Nepal** (Nishan Chhap), a state symbol of Nepal.
-It is **not** covered by this project's MIT licence. Its use is governed by the law of Nepal. If you fork this project,
-replace it with your own logo unless you are sure you are allowed to use it.
+The site currently uses the national flag. `icons/emblem/` keeps the **Emblem of Nepal** (Nishan Chhap), a state symbol of Nepal,
+and matching app icons for possible future use (see `USE_EMBLEM` in `index.html` and `tools/build-pages.mjs`). The emblem is **not** covered by this project's MIT licence. Its use is governed by the law of Nepal. If you fork this project,
+do not use it unless you are sure you are allowed to.
 
 ## Government information
 Names, links, phone numbers, fees and procedures describe public government services and are collected from official sources.
