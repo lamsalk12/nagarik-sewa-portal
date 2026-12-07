@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - id: run
@@ -25,5 +25,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="Link check $(date +%Y-%m) - ${{ steps.run.outputs.broken }} not responding, ${{ steps.run.outputs.moved }} moved"
+          title="Link check $(date +%Y-%m) - ${{ steps.run.outputs.broken }} broken, ${{ steps.run.outputs.moved }} moved"
           gh issue create --title "$title" --body-file link-report.md --label link-check || gh issue create --title "$title" --body-file link-report.md

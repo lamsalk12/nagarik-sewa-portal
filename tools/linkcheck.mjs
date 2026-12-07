@@ -52,14 +52,32 @@ const results = []; let i = 0;
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => { while (i < sites.length) { const s = sites[i++]; results.push(await check(s)); } }));
 results.sort((a, b) => a.domain.localeCompare(b.domain));
 
-const broken = results.filter(r => !r.ok), moved = results.filter(r => r.ok && r.moved);
+// Only some failures mean the link is wrong. Most .gov.np servers drop or time out connections from
+// overseas machines such as GitHub's runners, and many use certificates Node rejects but browsers in
+// Nepal open. Those are listed separately and do not open an issue.
+const GONE = new Set(['ENOTFOUND']);                 // the domain no longer exists
+const isGone = r => !r.ok && (GONE.has(r.error) || r.status === 404 || r.status === 410);
+const gone = results.filter(isGone);
+const moved = results.filter(r => r.ok && r.moved);
+const unreachable = results.filter(r => !r.ok && !isGone(r));
 const date = new Date().toISOString().slice(0, 10);
-const row = r => `| ${r.en} | ${r.domain} | ${r.status || r.error} | ${r.moved ? r.finalUrl : ''} |`;
-const md = [`# Link check ${date}`, '', `Checked ${results.length} sites: ${results.length - broken.length} working, ${broken.length} not responding, ${moved.length} redirect to another domain.`, '',
-  '## Not responding', '', '| Site | Domain | Result | |', '|---|---|---|---|', ...broken.map(row), '',
-  '## Redirects to another domain (update the directory)', '', '| Site | Domain | Status | Now at |', '|---|---|---|---|', ...moved.map(row), '',
-  'A site can fail because it is down for a while, blocks automated checks, or is blocked outside Nepal. Re-check failures by hand before removing them.'].join('\n');
+const why = r => {
+  const e = r.error || '';
+  if (r.status) return 'HTTP ' + r.status;
+  if (e === 'ENOTFOUND') return 'domain does not exist';
+  if (/TIMEOUT|timeout|ECONNRESET|ECONNREFUSED|EAI_AGAIN/.test(e)) return 'no response from GitHub (often blocked outside Nepal)';
+  if (/CERT|SELF_SIGNED|LEAF|ALTNAME/.test(e)) return 'security certificate problem (' + e + ')';
+  return e;
+};
+const row = r => `| ${r.en} | ${r.domain} | ${why(r)} | ${r.moved ? r.finalUrl : ''} |`;
+const md = [`# Link check ${date}`, '',
+  `Checked ${results.length} sites: ${results.length - gone.length - moved.length - unreachable.length} working, ${gone.length} broken, ${moved.length} moved, ${unreachable.length} could not be checked from GitHub.`, '',
+  '## Broken: fix these', '', 'The domain no longer exists or the page is missing. Find the new official address and update `index.html`.', '',
+  '| Site | Domain | Problem | |', '|---|---|---|---|', ...(gone.length ? gone.map(row) : ['| none | | | |']), '',
+  '## Moved to another domain: update these', '', '| Site | Domain | Status | Now at |', '|---|---|---|---|', ...(moved.length ? moved.map(row) : ['| none | | | |']), '',
+  `<details><summary>Could not be checked from GitHub (${unreachable.length}). Usually fine; check by hand from Nepal before changing anything.</summary>`, '',
+  '| Site | Domain | Result | |', '|---|---|---|---|', ...unreachable.map(row), '', '</details>'].join('\n');
 fs.writeFileSync('link-report.md', md);
 fs.writeFileSync('link-report.json', JSON.stringify({ date, results }, null, 1));
 console.log(md.split('\n').slice(0, 3).join('\n'));
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `broken=${broken.length}\nmoved=${moved.length}\n`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `broken=${gone.length}\nmoved=${moved.length}\n`);
