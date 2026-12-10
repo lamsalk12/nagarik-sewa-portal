@@ -11,7 +11,7 @@ Thank you for helping. Even a one-line fix helps many people reach the right gov
 
 ## Rules for content
 1. **Official sources only.** A government link must be the body's own site (usually `.gov.np`, `.edu.np` for public universities, or the domain the body itself publishes). Give the source in your pull request.
-2. **No personal data.** Nothing in this project may ask for, store or send a visitor's personal details. Do not add forms, analytics, trackers or login.
+2. **No personal data.** Nothing in this project may ask for, store or send a visitor's personal details. Do not add forms, analytics, trackers or login. The one exception is the visitor-count badge in the footer (an image from hits.sh: no script, no cookies). Do not add more.
 3. **No third-party scripts.** Scripts are self-hosted in `vendor/`. The Content-Security-Policy blocks everything else.
 4. **Nothing that needs constant upkeep.** Prefer features that stay correct without someone updating them every week. Yearly items (tax slabs, holidays) are listed in the README.
 5. **Neutral and non-commercial.** No party politics, adverts or paid listings.

@@ -70,7 +70,7 @@ function page({ rel, depth, title, titleEn, desc, image, crumbs, body, appHash, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://hits.sh; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -105,7 +105,7 @@ ${body}
 <div class="cta"><a class="btn primary" href="${up}#${appHash}">एपमा खोल्नुहोस् · Open in the app</a><a class="btn" href="${report}" rel="noopener noreferrer">गलत जानकारी रिपोर्ट गर्नुहोस् · Report wrong information</a></div>
 <p class="en" style="font-size:14px">रिपोर्ट GitHub मा सार्वजनिक हुन्छ; व्यक्तिगत विवरण नलेख्नुहोस्। Reports are public on GitHub; do not include personal details.</p>
 </main>
-<footer><div class="w"><b>समुदायको अगुवाइमा गरिएको प्रयास · नेपाल सरकारसँग आबद्ध छैन।</b><br>A community-led initiative, not affiliated with the Government of Nepal. For official business, use each agency’s own website.<br>खुला स्रोत · Open source (MIT): <a href="${REPO}" style="color:#fff">GitHub</a></div></footer>
+<footer><div class="w"><b>समुदायको अगुवाइमा गरिएको प्रयास · नेपाल सरकारसँग आबद्ध छैन।</b><br>A community-led initiative, not affiliated with the Government of Nepal. For official business, use each agency’s own website.<br>खुला स्रोत · Open source (MIT): <a href="${REPO}" style="color:#fff">GitHub</a><br><img src="https://hits.sh/nolinesarkar.online.svg?view=today-total&amp;style=flat-square&amp;label=visitors&amp;color=DC143C&amp;labelColor=002a70" alt="" height="20" loading="lazy" referrerpolicy="no-referrer" style="display:inline-block;margin-top:8px;vertical-align:middle"></div></footer>
 </body>
 </html>
 `;

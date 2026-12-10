@@ -8,7 +8,7 @@ Include what you found, how to reproduce it and what it could affect. You can ex
 - It is a static site on GitHub Pages: no server code, no login, no database.
 - It never asks for personal details. Saved links, history, checklist ticks and settings stay in the visitor's own browser storage.
 - Scripts are self-hosted (`vendor/`). A Content-Security-Policy allows only this site's scripts and the inline app script by SHA-256 hash;
-  it blocks third-party scripts, frames, plugins and form submissions. Only Google Fonts is loaded from another origin.
+  it blocks third-party scripts, frames, plugins and form submissions. Only Google Fonts and the footer's visitor-count image (hits.sh) are loaded from another origin.
 - The fake-site checker runs entirely in the browser and never opens the link it checks.
 
 ## Keeping it secure

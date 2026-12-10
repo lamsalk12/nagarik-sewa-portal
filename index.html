@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ob1hDfzPedF8S+/dXCgu0oMOBnif9eM1/Vi1QpOXBj8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P4UR0JFGlz8IS4/ZC7p8X4CSzhE5VNy8+DqfkGA/FDk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hits.sh; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>नागरिक सेवा पोर्टल · Your route to government services</title>
 <meta name="description" content="नेपालका संघीय निकाय, ७ प्रदेश, ७७ जिल्ला र ७५३ स्थानीय तहका आधिकारिक वेबसाइट, सेवा गाइड, बिदा पात्रो, कर हिसाब र नक्सा एकै ठाउँमा। Find official websites of Nepal’s federal agencies, 7 provinces, 77 districts and 753 local levels, with service guides, a holiday calendar, tax calculators and a map. Community-led; not affiliated with the Government of Nepal.">
@@ -687,7 +687,7 @@ input[type=date].control{appearance:auto;-webkit-appearance:auto}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
 .foot-grid ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .hot{font-family:var(--font-numeric);color:var(--masthead-fg);font-weight:600}
-.foot-note{border-top:1px solid rgba(255,255,255,.14);margin-top:24px;padding-top:16px;font-size:13.5px}
+.foot-note{border-top:1px solid rgba(255,255,255,.14);margin-top:24px;padding-top:16px;font-size:13.5px}.foot-visits{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.foot-visits img{display:block;height:20px;width:auto}
 .foot-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:20px;padding:18px 20px;border-radius:var(--radius-lg);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .credit-who{display:flex;align-items:center;gap:16px;min-width:0}
 .credit-who svg{width:40px;height:50px;flex:none}.credit-who .emblem{width:auto;height:52px;flex:none;display:block}
@@ -2999,11 +2999,23 @@ function Footer({t}){
     h('p',{className:'foot-note'},t('यो पोर्टलले कुनै व्यक्तिगत विवरण माग्दैन। निकायका ठेगाना परिवर्तन हुन सक्छन्; सरकारी कामका लागि सम्बन्धित निकायको आधिकारिक साइट हेर्नुहोस्।','This portal never asks for personal details. Agency addresses can change; for official business, use the agency’s own website.')),
     h('p',{className:'foot-note'},t('यो पोर्टल खुला स्रोत (MIT) हो। ','This portal is open source (MIT). '),
       h('a',{href:REPO,target:'_blank',rel:'noopener noreferrer',style:{color:'var(--masthead-fg)'}},t('GitHub मा कोड हेर्नुहोस् र योगदान गर्नुहोस्','View the code and contribute on GitHub'))),
+    h(VisitorCount,{t}),
     h('div',{className:'foot-credit'},
       h('div',{className:'credit-who'},h(FlagMark),
         h('p',null,t('समुदायको अगुवाइमा गरिएको प्रयास','A community-led initiative'),h('span',{className:'sep','aria-hidden':'true'},' · '),h('br',{className:'credit-br'}),
           h('strong',null,t('नेपाल सरकारसँग आबद्ध छैन','Not affiliated with the Government of Nepal')))),
       h('p',{className:'credit-made'},t('नेपालमा ','Made with '),h('span',{className:'heart',role:'img','aria-label':t('माया','love')},h(Icon,{name:'favorite',size:20,fill:1})),t(' ले बनाइएको',' in Nepal')))));
+}
+
+/* Visitor counter: a hits.sh badge (no cookies, no script). Every load of a page that shows it counts once.
+   It hides itself when offline or if the service is unreachable. */
+const VISITS_BADGE = 'https://hits.sh/nolinesarkar.online.svg?view=today-total&style=flat-square&label=visitors&color=DC143C&labelColor=002a70';
+function VisitorCount({t}){
+  const [ok,setOk] = React.useState(true);
+  if (!ok) return null;
+  return h('p',{className:'foot-note foot-visits'},
+    h('span',null,t('आगन्तुक संख्या (आज / जम्मा)','Visitors (today / total)')),
+    h('img',{src:VISITS_BADGE,alt:t('आगन्तुक संख्या','Visitor count'),height:20,loading:'lazy',decoding:'async',referrerPolicy:'no-referrer',onError:()=>setOk(false)}));
 }
 
 window.__NSP_OFFICIAL = () => Array.from(officialList().values());

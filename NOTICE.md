@@ -10,6 +10,11 @@ The MIT licence in `LICENSE` covers this project's own code and text. The materi
 | React 18 | `vendor/react*.js` | [facebook/react](https://github.com/facebook/react), © Meta Platforms, Inc. | MIT |
 | Mukta and Martel fonts | loaded from Google Fonts | Ek Type | SIL Open Font License 1.1 |
 
+## Visitor counter
+The footer shows a visitor-count badge from [hits.sh](https://hits.sh) (open source: silentsoft/hits). It is a plain image:
+no script and no cookies, and it is requested without a referrer. Like any web request, hits.sh receives the visitor's
+IP address and browser details when the image loads. Each page load counts once.
+
 ## National emblem
 The site currently uses the national flag. `icons/emblem/` keeps the **Emblem of Nepal** (Nishan Chhap), a state symbol of Nepal,
 and matching app icons for possible future use (see `USE_EMBLEM` in `index.html` and `tools/build-pages.mjs`). The emblem is **not** covered by this project's MIT licence. Its use is governed by the law of Nepal. If you fork this project,

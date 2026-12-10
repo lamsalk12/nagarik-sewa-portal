@@ -14,7 +14,7 @@ const policy = [
   `script-src 'self' ${hashes.join(' ')}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://hits.sh",
   "connect-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self'",
