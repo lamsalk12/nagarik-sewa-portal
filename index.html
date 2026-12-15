@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P4UR0JFGlz8IS4/ZC7p8X4CSzhE5VNy8+DqfkGA/FDk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hits.sh; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/iFBZQnWVHwg+W6gdVVk/TiOnwkyq9/wpZt3wDL+Tl0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hits.sh; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>नागरिक सेवा पोर्टल · Your route to government services</title>
 <meta name="description" content="नेपालका संघीय निकाय, ७ प्रदेश, ७७ जिल्ला र ७५३ स्थानीय तहका आधिकारिक वेबसाइट, सेवा गाइड, बिदा पात्रो, कर हिसाब र नक्सा एकै ठाउँमा। Find official websites of Nepal’s federal agencies, 7 provinces, 77 districts and 753 local levels, with service guides, a holiday calendar, tax calculators and a map. Community-led; not affiliated with the Government of Nepal.">
@@ -793,7 +793,7 @@ const SECTORS = [
  {id:'governance',icon:'account_balance',ne:'शासन तथा संवैधानिक निकाय',en:'Governance & Constitutional Bodies',sites:[
   ['नेपाल सरकारको आधिकारिक पोर्टल','Government of Nepal official portal','nepal.gov.np'],
   ['प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय','Office of the Prime Minister and Council of Ministers','opmcm.gov.np'],
-  ['संघीय मामिला तथा सामान्य प्रशासन मन्त्रालय','Ministry of Federal Affairs and General Administration','mofaga.gov.np'],
+  ['भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय','Ministry of Land Management, Cooperatives, Federal Affairs and General Administration','molcfaga.gov.np'],
   ['राष्ट्रिय योजना आयोग','National Planning Commission','npc.gov.np'],
   ['संघीय संसद्','Federal Parliament of Nepal','parliament.gov.np'],
   ['निर्वाचन आयोग','Election Commission','election.gov.np'],
@@ -833,7 +833,8 @@ const SECTORS = [
   ['नेपाल क्लियरिङ हाउस (connectIPS)','Nepal Clearing House (connectIPS)','nchl.com.np','Payments'],
   ['नेपाल धितोपत्र बोर्ड','Securities Board of Nepal','sebon.gov.np','Regulator']]},
  {id:'education',icon:'school',ne:'शिक्षा, परीक्षा तथा परिषद्',en:'Education, Exams & Councils',sites:[
-  ['शिक्षा, विज्ञान तथा प्रविधि मन्त्रालय','Ministry of Education, Science and Technology','moest.gov.np'],
+  ['शिक्षा तथा खेलकुद मन्त्रालय','Ministry of Education and Sports','moest.gov.np'],
+  ['विज्ञान, प्रविधि तथा नवप्रवर्तन मन्त्रालय','Ministry of Science, Technology and Innovation','mosti.gov.np'],
   ['विदेश अध्ययन अनुमति (NOC)','No Objection Certificate for study abroad','noc.moest.gov.np','NOC'],
   ['शिक्षा तथा मानव स्रोत विकास केन्द्र','Center for Education and Human Resource Development','cehrd.gov.np'],
   ['राष्ट्रिय परीक्षा बोर्ड','National Examinations Board','neb.gov.np','Class 12 results'],
@@ -871,7 +872,7 @@ const SECTORS = [
   ['पोखरा स्वास्थ्य विज्ञान प्रतिष्ठान','Pokhara Academy of Health Sciences','poahs.edu.np','Health academy'],
   ['नेपाली सेना स्वास्थ्य विज्ञान संस्थान','Nepalese Army Institute of Health Sciences','naihs.edu.np','Health academy']]},
  {id:'health',icon:'local_hospital',ne:'स्वास्थ्य तथा जनसंख्या',en:'Health & Population',sites:[
-  ['स्वास्थ्य तथा जनसंख्या मन्त्रालय','Ministry of Health and Population','mohp.gov.np'],
+  ['स्वास्थ्य तथा खाद्य स्वच्छता मन्त्रालय','Ministry of Health and Food Safety','mohp.gov.np'],
   ['स्वास्थ्य सेवा विभाग','Department of Health Services','dohs.gov.np'],
   ['औषधि व्यवस्था विभाग','Department of Drug Administration','dda.gov.np'],
   ['स्वास्थ्य बीमा बोर्ड','Health Insurance Board','hib.gov.np','Insurance']]},
@@ -879,18 +880,17 @@ const SECTORS = [
   ['पूर्वाधार विकास मन्त्रालय','Ministry of Infrastructure Development','moid.gov.np'],
   ['यातायात व्यवस्था विभाग','Department of Transport Management','dotm.gov.np','Driving licence'],
   ['सडक विभाग','Department of Roads','dor.gov.np'],
-  ['सहरी विकास मन्त्रालय','Ministry of Urban Development','moud.gov.np'],
   ['नेपाल नागरिक उड्डयन प्राधिकरण','Civil Aviation Authority of Nepal','caanepal.gov.np']]},
  {id:'labour',icon:'work',ne:'श्रम तथा रोजगार',en:'Labour & Employment',sites:[
-  ['श्रम, रोजगार तथा सामाजिक सुरक्षा मन्त्रालय','Ministry of Labour, Employment and Social Security','moless.gov.np'],
+  ['युवा, श्रम तथा रोजगार मन्त्रालय','Ministry of Youth, Labour and Employment','moless.gov.np'],
   ['वैदेशिक रोजगार विभाग','Department of Foreign Employment','dofe.gov.np','Labour permit'],
   ['वैदेशिक रोजगार बोर्ड','Foreign Employment Board','feb.gov.np'],
   ['सामाजिक सुरक्षा कोष','Social Security Fund','ssf.gov.np']]},
  {id:'land',icon:'agriculture',ne:'भूमि तथा कृषि',en:'Land & Agriculture',sites:[
-  ['भूमि व्यवस्था, सहकारी, संघीय मामिला तथा सामान्य प्रशासन मन्त्रालय','Ministry of Land Management, Cooperatives, Federal Affairs and General Administration','molcfaga.gov.np'],
+  ['भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन मन्त्रालय','Ministry of Land Management, Cooperatives, Federal Affairs and General Administration','molcfaga.gov.np'],
   ['भूमि व्यवस्था तथा अभिलेख विभाग','Department of Land Management and Archive','dolma.gov.np','Land records'],
   ['नापी विभाग','Survey Department','dos.gov.np'],
-  ['कृषि तथा पशुपन्छी विकास मन्त्रालय','Ministry of Agriculture and Livestock Development','moald.gov.np'],
+  ['कृषि, वन तथा पर्यावरण मन्त्रालय','Ministry of Agriculture, Forest and Environment','moald.gov.np'],
   ['कृषि विभाग','Department of Agriculture','doanepal.gov.np']]},
  {id:'business',icon:'storefront',ne:'उद्योग, वाणिज्य तथा पर्यटन',en:'Industry, Commerce & Tourism',sites:[
   ['उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय','Ministry of Industry, Commerce and Supplies','moics.gov.np'],
@@ -901,9 +901,7 @@ const SECTORS = [
   ['नेपाल पर्यटन बोर्ड','Nepal Tourism Board','ntb.gov.np']]},
  {id:'energy',icon:'bolt',ne:'ऊर्जा, जलस्रोत तथा खानेपानी',en:'Energy, Water & Water Supply',sites:[
   ['ऊर्जा, जलस्रोत तथा सिँचाइ मन्त्रालय','Ministry of Energy, Water Resources and Irrigation','moewri.gov.np'],
-  ['नेपाल विद्युत प्राधिकरण','Nepal Electricity Authority','nea.org.np','Electricity bill'],
-  ['खानेपानी मन्त्रालय','Ministry of Water Supply','mows.gov.np'],
-  ['वन तथा वातावरण मन्त्रालय','Ministry of Forests and Environment','mofe.gov.np']]},
+  ['नेपाल विद्युत प्राधिकरण','Nepal Electricity Authority','nea.org.np','Electricity bill']]},
  {id:'ict',icon:'wifi',ne:'सञ्चार तथा सूचना प्रविधि',en:'Communication & IT',sites:[
   ['सूचना तथा सञ्चार मन्त्रालय','Ministry of Information and Communication','moic.gov.np'],
   ['सूचना प्रविधि विभाग','Department of Information Technology','doit.gov.np'],
@@ -918,8 +916,7 @@ const SECTORS = [
   ['परराष्ट्र मन्त्रालय','Ministry of Foreign Affairs','mofa.gov.np'],
   ['कन्सुलर सेवा विभाग','Department of Consular Services','nepalconsular.gov.np','Document attestation']]},
  {id:'social',icon:'diversity_3',ne:'महिला, युवा तथा सामाजिक',en:'Women, Youth & Social Welfare',sites:[
-  ['महिला, बालबालिका तथा ज्येष्ठ नागरिक मन्त्रालय','Ministry of Women, Children and Senior Citizens','mowcsc.gov.np'],
-  ['युवा तथा खेलकुद मन्त्रालय','Ministry of Youth and Sports','moys.gov.np'],
+  ['महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा मन्त्रालय','Ministry of Women, Children, Gender and Sexual Minorities, and Social Security','mowcsc.gov.np'],
   ['समाज कल्याण परिषद्','Social Welfare Council','swc.org.np']]}
 ].map(s => ({...s, sites:s.sites.map(([ne,en,domain,tag]) => ({ne,en,domain,tag,url:'https://'+domain+'/'}))}));
 
@@ -1269,7 +1266,7 @@ const GUIDES = [
   docs:[['राहदानी','Passport'],['भिसा र रोजगार सम्झौता','Visa and employment contract'],['स्वास्थ्य परीक्षण प्रतिवेदन','Medical report'],['अभिमुखीकरण प्रमाणपत्र','Orientation certificate'],['बीमा कागजात','Insurance papers']],
   tipNe:'म्यानपावरलाई तोकिएभन्दा बढी पैसा नदिनुहोस्; रसिद अनिवार्य लिनुहोस्।',tipEn:'Never pay an agency more than the official amount, and always get a receipt.'},
  {id:'noc',icon:'school',ne:'विदेश अध्ययनका लागि NOC',en:'NOC for studying abroad',
-  officeNe:'शिक्षा, विज्ञान तथा प्रविधि मन्त्रालय (अनलाइन, noc.moest.gov.np)',officeEn:'Ministry of Education, Science and Technology (online, noc.moest.gov.np)',
+  officeNe:'शिक्षा तथा खेलकुद मन्त्रालय (अनलाइन, noc.moest.gov.np)',officeEn:'Ministry of Education and Sports (online, noc.moest.gov.np)',
   whoNe:'विदेशी कलेज वा विश्वविद्यालयमा भर्ना पाएका विद्यार्थी',whoEn:'Students admitted to a foreign college or university',domain:'noc.moest.gov.np',
   steps:[['noc.moest.gov.np मा इमेल र मोबाइल नम्बरले खाता खोल्नुहोस्।','Create an account on noc.moest.gov.np with your email and mobile number.'],
    ['व्यक्तिगत, शैक्षिक र अध्ययन गर्ने देशको विवरण राहदानीसँग मिल्ने गरी भर्नुहोस्।','Fill in your personal, academic and destination details exactly as in your passport.'],
@@ -1341,10 +1338,10 @@ const APPS = [
  {id:'mofa',icon:'support',ne:'मोफा मित्र',en:'MoFA Mitra',byNe:'परराष्ट्र मन्त्रालय',byEn:'Ministry of Foreign Affairs',
   descNe:'विदेशमा समस्यामा परेका नेपालीका लागि उद्धार अनुरोध, उजुरी र दूतावाससँग सिधा सम्पर्क।',descEn:'Rescue requests, complaints and direct contact with embassies for Nepalis in trouble abroad.',
   play:'gov.np.nepalconsular.rescue.app',web:'mofa.gov.np'},
- {id:'shramsansar',icon:'work',ne:'श्रम संसार',en:'Shramsansar',byNe:'श्रम, रोजगार तथा सामाजिक सुरक्षा मन्त्रालय र परराष्ट्र मन्त्रालय',byEn:'Ministry of Labour and Ministry of Foreign Affairs',
+ {id:'shramsansar',icon:'work',ne:'श्रम संसार',en:'Shramsansar',byNe:'युवा, श्रम तथा रोजगार मन्त्रालय र परराष्ट्र मन्त्रालय',byEn:'Ministry of Youth, Labour and Employment and Ministry of Foreign Affairs',
   descNe:'विदेशमा काम गर्ने नेपालीको दर्ता, कन्सुलर सहायता र दूतावासबाट श्रम स्वीकृति; नागरिक एपमा पनि उपलब्ध।',descEn:'Registration of Nepalis working abroad, consular help and labour approval through embassies; also inside the Nagarik App.',
   play:'np.gov.shramsansar',ios:'6747959692',web:'moless.gov.np'},
- {id:'hami',icon:'flight_takeoff',ne:'हामी (ह्याप्पी माइग्रेसन)',en:'HaMi – Happy Migration',byNe:'श्रम, रोजगार तथा सामाजिक सुरक्षा मन्त्रालय (कोरिया सरकारको सहयोगमा)',byEn:'Ministry of Labour (with support from the Korean government)',
+ {id:'hami',icon:'flight_takeoff',ne:'हामी (ह्याप्पी माइग्रेसन)',en:'HaMi – Happy Migration',byNe:'युवा, श्रम तथा रोजगार मन्त्रालय (कोरिया सरकारको सहयोगमा)',byEn:'Ministry of Youth, Labour and Employment (with support from the Korean government)',
   descNe:'वैदेशिक रोजगारीमा जान चाहनेका लागि रोजगारी, सीप, आर्थिक योजना र मानसिक स्वास्थ्यसम्बन्धी जानकारी।',descEn:'Information for people planning to work abroad: jobs, skills, financial planning and mental health.',
   play:'np.gov.hami',ios:'6746324346',web:'moless.gov.np'},
  {id:'weather',icon:'partly_cloudy_day',ne:'नेपाल मौसम (आधिकारिक)',en:'Nepal Weather Official',byNe:'जल तथा मौसम विज्ञान विभाग',byEn:'Department of Hydrology and Meteorology',
